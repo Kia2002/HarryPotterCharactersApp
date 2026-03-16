@@ -1,14 +1,40 @@
-# Xcode
+# macOS
+.DS_Store
+
+# Xcode user data
 *.xcuserstate
 *.xcuserdata/
 *.xcworkspace/xcuserdata/
-*.xcworkspace/xcshareddata/
+
+# Xcode build folders
 DerivedData/
 build/
+
+# Xcode UI settings
 *.pbxuser
 *.mode1v3
 *.mode2v3
 *.perspectivev3
 
-# macOS
-.DS_Store
+# Swift Package Manager
+.build/
+Packages/
+Package.resolved
+
+# CocoaPods
+Pods/
+
+# Carthage
+Carthage/Build/
+
+# Fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots
+fastlane/test_output
+
+# Archives
+*.xcarchive
+
+# Logs
+*.log
