@@ -6,8 +6,31 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		FC343F812F642DC900296B55 /* Character.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC343F802F642DC900296B55 /* Character.swift */; };
+		FC343F842F6431B300296B55 /* CharacterRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC343F832F6431B300296B55 /* CharacterRepository.swift */; };
+		FC343F862F64379800296B55 /* CharacterDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC343F852F64379800296B55 /* CharacterDTO.swift */; };
+		FC343F882F6438D200296B55 /* CharacterDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC343F872F6438D200296B55 /* CharacterDetail.swift */; };
+		FC343F8A2F64391C00296B55 /* CharacterListItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC343F892F64391C00296B55 /* CharacterListItem.swift */; };
+		FC343F8D2F643A7300296B55 /* CharacterListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC343F8C2F643A7300296B55 /* CharacterListViewModel.swift */; };
+		FC343F8F2F643E2C00296B55 /* CharacterDetailViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC343F8E2F643E2C00296B55 /* CharacterDetailViewModel.swift */; };
+		FC343F912F6448D500296B55 /* CharacterRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC343F902F6448D500296B55 /* CharacterRowView.swift */; };
+		FC343F932F644A7200296B55 /* CharacterListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC343F922F644A7200296B55 /* CharacterListView.swift */; };
+		FC343F952F644ABD00296B55 /* CharacterDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC343F942F644ABD00296B55 /* CharacterDetailView.swift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		FC343F6C2F6428F100296B55 /* HarryPotterApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HarryPotterApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FC343F802F642DC900296B55 /* Character.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Character.swift; sourceTree = "<group>"; };
+		FC343F832F6431B300296B55 /* CharacterRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CharacterRepository.swift; sourceTree = "<group>"; };
+		FC343F852F64379800296B55 /* CharacterDTO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CharacterDTO.swift; sourceTree = "<group>"; };
+		FC343F872F6438D200296B55 /* CharacterDetail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CharacterDetail.swift; sourceTree = "<group>"; };
+		FC343F892F64391C00296B55 /* CharacterListItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CharacterListItem.swift; sourceTree = "<group>"; };
+		FC343F8C2F643A7300296B55 /* CharacterListViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CharacterListViewModel.swift; sourceTree = "<group>"; };
+		FC343F8E2F643E2C00296B55 /* CharacterDetailViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CharacterDetailViewModel.swift; sourceTree = "<group>"; };
+		FC343F902F6448D500296B55 /* CharacterRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CharacterRowView.swift; sourceTree = "<group>"; };
+		FC343F922F644A7200296B55 /* CharacterListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CharacterListView.swift; sourceTree = "<group>"; };
+		FC343F942F644ABD00296B55 /* CharacterDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CharacterDetailView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -32,6 +55,10 @@
 		FC343F632F6428F100296B55 = {
 			isa = PBXGroup;
 			children = (
+				FC343F8B2F643A4F00296B55 /* ViewModels */,
+				FC343F7A2F642A8500296B55 /* Views */,
+				FC343F822F64313A00296B55 /* Networking */,
+				FC343F7B2F642D6800296B55 /* Models */,
 				FC343F6E2F6428F100296B55 /* HarryPotterApp */,
 				FC343F6D2F6428F100296B55 /* Products */,
 			);
@@ -43,6 +70,44 @@
 				FC343F6C2F6428F100296B55 /* HarryPotterApp.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		FC343F7A2F642A8500296B55 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				FC343F902F6448D500296B55 /* CharacterRowView.swift */,
+				FC343F922F644A7200296B55 /* CharacterListView.swift */,
+				FC343F942F644ABD00296B55 /* CharacterDetailView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		FC343F7B2F642D6800296B55 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				FC343F802F642DC900296B55 /* Character.swift */,
+				FC343F852F64379800296B55 /* CharacterDTO.swift */,
+				FC343F872F6438D200296B55 /* CharacterDetail.swift */,
+				FC343F892F64391C00296B55 /* CharacterListItem.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		FC343F822F64313A00296B55 /* Networking */ = {
+			isa = PBXGroup;
+			children = (
+				FC343F832F6431B300296B55 /* CharacterRepository.swift */,
+			);
+			path = Networking;
+			sourceTree = "<group>";
+		};
+		FC343F8B2F643A4F00296B55 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				FC343F8C2F643A7300296B55 /* CharacterListViewModel.swift */,
+				FC343F8E2F643E2C00296B55 /* CharacterDetailViewModel.swift */,
+			);
+			path = ViewModels;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -119,6 +184,16 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				FC343F932F644A7200296B55 /* CharacterListView.swift in Sources */,
+				FC343F882F6438D200296B55 /* CharacterDetail.swift in Sources */,
+				FC343F862F64379800296B55 /* CharacterDTO.swift in Sources */,
+				FC343F952F644ABD00296B55 /* CharacterDetailView.swift in Sources */,
+				FC343F812F642DC900296B55 /* Character.swift in Sources */,
+				FC343F8A2F64391C00296B55 /* CharacterListItem.swift in Sources */,
+				FC343F8D2F643A7300296B55 /* CharacterListViewModel.swift in Sources */,
+				FC343F842F6431B300296B55 /* CharacterRepository.swift in Sources */,
+				FC343F8F2F643E2C00296B55 /* CharacterDetailViewModel.swift in Sources */,
+				FC343F912F6448D500296B55 /* CharacterRowView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
