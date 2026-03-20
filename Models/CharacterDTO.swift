@@ -103,7 +103,13 @@ extension CharacterDTO {
             imageURL:    image.flatMap { $0.isEmpty ? nil : URL(string: $0) },
             status:      alive ? .alive : .dead,
             species:     species.isEmpty  ? "Unknown" : species.capitalized,
-            gender:      gender.isEmpty   ? "Unknown" : gender.capitalized,
+            gender: {
+                switch gender.lowercased() {
+                case "male":   return .male
+                case "female": return .female
+                default:       return .unknown
+                }
+            }(),
             house:       house?.isEmpty   == false ? house : nil,
             dateOfBirth: dateOfBirth?.isEmpty == false ? dateOfBirth : nil,
             patronus:    patronus.isEmpty ? nil : patronus.capitalized,

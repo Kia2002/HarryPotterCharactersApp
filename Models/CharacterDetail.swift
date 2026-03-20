@@ -24,7 +24,7 @@ struct CharacterDetail: Identifiable {
     let imageURL: URL?
     let status: LifeStatus
     let species: String
-    let gender: String
+    let gender: Gender
     let house: String?
     let dateOfBirth: String?
     let patronus: String?
@@ -33,7 +33,19 @@ struct CharacterDetail: Identifiable {
     let wand: WandInfo?
 }
 
+enum Gender {
+    case male
+    case female
+    case unknown
 
+    var label: String {
+        switch self {
+        case .male:    return "Male"
+        case .female:  return "Female"
+        case .unknown: return "Unknown"
+        }
+    }
+}
 enum LifeStatus {
     case alive, dead, unknown
 

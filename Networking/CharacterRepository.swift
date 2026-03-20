@@ -24,6 +24,7 @@ enum APIError: LocalizedError {
 protocol CharacterRepositoryProtocol {
     func fetchAllCharacters() async throws -> [CharacterListItem]
     func fetchCharacterDetail(name: String) async throws -> CharacterDetail
+    func clearCache()
 }
 
 
@@ -32,33 +33,45 @@ final class CharacterRepository: CharacterRepositoryProtocol {
 
     private let session: URLSession
     private let baseURL = "https://hp-api.onrender.com/api"
+    private var cachedDTOs: [CharacterDTO]? = nil
 
     init(session: URLSession = .shared) {
         self.session = session
     }
 
     func fetchAllCharacters() async throws -> [CharacterListItem] {
-        let url = try makeURL("\(baseURL)/characters")
-        let dtos: [CharacterDTO] = try await fetch(url: url)
-        
-       
+        let dtos = try await fetchAllDTOs()
         var seen = Set<String>()
         let unique = dtos.filter { seen.insert($0.name).inserted }
-        
         return unique.map { $0.toListItem() }
     }
 
     func fetchCharacterDetail(name: String) async throws -> CharacterDetail {
-        let url = try makeURL("\(baseURL)/characters")
-        let dtos: [CharacterDTO] = try await fetch(url: url)
+        let dtos = try await fetchAllDTOs()
         guard let dto = dtos.first(where: {
             $0.name.lowercased() == name.lowercased()
         }) else {
-            throw APIError.notFound 
+            throw APIError.notFound
         }
         return dto.toDetail()
     }
 
+    func clearCache() {
+        cachedDTOs = nil
+    }
+
+
+    private func fetchAllDTOs() async throws -> [CharacterDTO] {
+        if let cached = cachedDTOs {
+            print("Vraćam keširane podatke")
+            return cached
+        }
+        print("Fetchujem sa API-ja")
+        let url = try makeURL("\(baseURL)/characters")
+        let dtos: [CharacterDTO] = try await fetch(url: url)
+        cachedDTOs = dtos
+        return dtos
+    }
 
     private func makeURL(_ string: String) throws -> URL {
         guard let url = URL(string: string) else { throw APIError.invalidURL }

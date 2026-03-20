@@ -11,9 +11,12 @@ struct CharacterDetailView: View {
     @State private var offset: CGSize = .zero
     @State private var lastOffset: CGSize = .zero   
 
-    init(characterName: String) {
+    init(characterName: String, repository: CharacterRepositoryProtocol) {
         self.characterName = characterName
-        _viewModel = StateObject(wrappedValue: CharacterDetailViewModel(characterName: characterName))
+        _viewModel = StateObject(wrappedValue: CharacterDetailViewModel(
+            characterName: characterName,
+            repository: repository
+        ))
     }
 
     var body: some View {
@@ -102,7 +105,7 @@ struct CharacterDetailView: View {
                         Divider()
                         infoRow(label: "Species", value: detail.species)
                         Divider()
-                        infoRow(label: "Gender", value: detail.gender)
+                        infoRow(label: "Gender", value: detail.gender.label)
                     }
 
                     let optionals = optionalRows(detail: detail)
@@ -273,6 +276,9 @@ struct CharacterDetailView: View {
 
 #Preview {
     NavigationStack {
-        CharacterDetailView(characterName: "Harry Potter")
+        CharacterDetailView(
+            characterName: "Harry Potter",
+            repository: CharacterRepository()
+        )
     }
 }

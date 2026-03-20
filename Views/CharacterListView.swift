@@ -4,9 +4,6 @@ import SwiftUI
 struct CharacterListView: View {
 
     @StateObject private var viewModel = CharacterListViewModel()
-    
-    
-    
 
     var body: some View {
         NavigationStack {
@@ -47,7 +44,10 @@ struct CharacterListView: View {
         }
         .listStyle(.plain)
         .navigationDestination(for: CharacterListItem.self) { item in
-            CharacterDetailView(characterName: item.name)
+            CharacterDetailView(
+                characterName: item.name,
+                repository: viewModel.repository    
+            )
         }
     }
 
@@ -67,16 +67,13 @@ struct CharacterListView: View {
             Image(systemName: "exclamationmark.triangle.fill")
                 .font(.system(size: 50))
                 .foregroundStyle(.orange)
-
             Text("Something went wrong")
                 .font(.headline)
-
             Text(message)
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal)
-
             Button {
                 Task { await viewModel.retry() }
             } label: {
@@ -94,10 +91,8 @@ struct CharacterListView: View {
             Image(systemName: "magnifyingglass")
                 .font(.system(size: 50))
                 .foregroundStyle(.secondary)
-
             Text("No results for \"\(viewModel.searchQuery)\"")
                 .font(.headline)
-
             Text("Try a different name")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)

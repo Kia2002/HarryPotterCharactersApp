@@ -21,10 +21,10 @@ final class CharacterDetailViewModel: ObservableObject {
 
     init(
         characterName: String,
-        repository: CharacterRepositoryProtocol? = nil
+        repository: CharacterRepositoryProtocol
     ) {
         self.characterName = characterName
-        self.repository = repository ?? CharacterRepository()
+        self.repository = repository
     }
 
 
